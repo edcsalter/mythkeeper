@@ -1,6 +1,7 @@
 # Mythkeeper — Design Specification
 
-Audience: the engineer/agent implementing the Flutter app.
+Audience: the engineer/agent implementing the React Native app (Expo managed workflow,
+TypeScript, React Native 0.8x).
 Source-of-truth order: **prototype source code → this spec → screenshots.**
 Every value here is lifted from the source; when in doubt, read the file cited.
 
@@ -49,7 +50,8 @@ triggers a fake "Realm sync" pulse (status dot: synced ▸ syncing for 1.9 s ▸
 
 **Realm Skins.** One token set, five skins — `dungeon` (default), `castle`, `forest`,
 `swamp`, `desert` — applied as `data-skin` on the app root. *Nothing but token values
-changes between skins.* In Flutter: one `ThemeExtension` with five instances.
+changes between skins.* In React Native: one typed token object with five instances
+(`src/theme/theme.ts`).
 
 Other root flags: `data-motion="on|off"` (ambient-motion tweak; also forced off by Table
 mode) and `data-table="on|off"` (Table mode: brighter text tokens, +18 % numeral scale,
@@ -144,8 +146,8 @@ feather eye crop upload download check plus minus chevron back close cog link sy
 vial coin search tag filter users`.
 `RuneMedallion` wraps a glyph in a circular recessed stone medallion (hub tiles, 46–56 px).
 Class glyph mapping: Fighter→sword, Cleric→shield, Magic-User→vial, Thief→gem.
-For Flutter: export these paths as SVGs or a custom icon font; do **not** substitute a
-generic icon set.
+For React Native: render these exact paths with `react-native-svg`; do **not** substitute
+a generic icon set.
 
 ---
 
@@ -388,9 +390,10 @@ hard hits, stereo-panned to the die's tray position, through a master low-pass (
 and a short box-reverb (0.14 s). Physics mode: one knock per real collision, loudness
 from impact velocity (ignore < 0.7, full at ~15), throttled to ≥ 14 ms apart. Fast mode:
 a scheduled burst — 7+3·n knocks over ~820+90·n ms, ease-out dense→sparse, loud→quiet.
-Mutable via the dice-sound setting; first user gesture unlocks audio. For Flutter: port
-the synth or bake equivalent one-shot samples at several velocities and pan/schedule them
-with the same rules.
+Mutable via the dice-sound setting; first user gesture unlocks audio. For React Native:
+port the synth with `react-native-audio-api` (a Web Audio API implementation for RN) or
+bake equivalent one-shot samples at several velocities and pan/schedule them with the
+same rules.
 
 ---
 
@@ -418,9 +421,9 @@ everything. Entrances animate transform/opacity *from* hidden to a base visible 
 | settle snap | 420 ms cubic ease-out | dice flatten + grid |
 | top-down hold | 1.4 s | attack "moment" beat |
 
-Haptic mapping (Flutter): cast/attack trigger → medium impact; each die knock →
-selection/light tick (throttled with the sound); result card → success/heavy for
-crit, light otherwise.
+Haptic mapping (React Native, `expo-haptics`): cast/attack trigger → medium impact;
+each die knock → selection/light tick (throttled with the sound); result card →
+success/heavy for crit, light otherwise.
 
 ---
 
@@ -444,36 +447,45 @@ crit, light otherwise.
 
 ---
 
-## 10. Flutter implementation notes
+## 10. React Native implementation notes (Expo managed, RN 0.8x)
 
-- **Tokens** → a `ThemeExtension` (or sealed token class) instanced per Realm Skin;
+- **Tokens** → a typed token object instanced per Realm Skin (`src/theme/theme.ts`);
   Table mode is a modifier layer over the active skin. CSS `color-mix(a X%, b)` →
-  `Color.lerp(b, a, X/100)` (with `transparent` → `a.withOpacity(X/100)`).
-- **Fonts**: `google_fonts` — Cinzel, Cinzel Decorative, Crimson Pro. Letterspacing
-  values above are em-based: Flutter `letterSpacing = em × fontSize`.
+  precompute the mixed values in the theme, or a `mix(a, b, X/100)` color helper (with
+  `transparent` → `a` at opacity X/100).
+- **Fonts**: `expo-font` + `@expo-google-fonts/cinzel`, `/cinzel-decorative`,
+  `/crimson-pro`. Letterspacing values above are em-based: `letterSpacing = em × fontSize`.
 - **Textures**: stone/parchment/paper noise are inline SVG `feTurbulence` in the
-  prototype. In Flutter, bake them to small tiling PNGs (or a fragment shader) and blend
-  soft-light/overlay/multiply at the opacities in `styles.css`. `assets/slate-v2.png`
-  ships as-is for the dice basin.
-- **Glows/bevels**: layered `BoxShadow`s (incl. inset via `inner_shadow`-style
-  workarounds or `CustomPainter`); numeral glow = `Text` shadow `currentColor`-tinted.
-- **Hex stones**: `ClipPath`; parchment/slab cards: `CustomPainter` or
-  `DecoratedBox` stacks.
+  prototype. Use `@shopify/react-native-skia`'s `Turbulence` shader (its direct
+  equivalent) blended soft-light/overlay/multiply at the opacities in `styles.css`.
+  `assets/slate-v2.png` ships as-is for the dice basin.
+- **Glows/bevels**: Skia layered shadows (including inner shadows); numeral glow = text
+  shadow tinted with the numeral's own color.
+- **Hex stones**: Skia clip path; parchment/slab cards: shared Skia-backed surface
+  components (`Slab`, `Parch`).
 - **3D dice**: the hard part. Match the *contract* (§7.1 — real polyhedra, physics-read
   values, settle→flatten→grid, two camera poses, per-skin materials, generation guard).
-  Candidate routes: `flutter_gpu`/SceneKit-style native view per platform, a bundled
-  filament/three view, or an embedded WebView running `dice-physics.jsx` as-is. The Fast
-  path (§7.2) is pure Flutter and must exist regardless; ship it first.
-- **Sound**: port §7.5 (e.g. via `soloud`/`oboe` synth) or bake samples; keep collision
+  Route: `expo-gl` + `three` (the prototype's own three API) with `cannon-es` unchanged
+  (pure JS, runs on Hermes); die-face materials come from pre-baked per-skin PNG atlases
+  (no runtime canvas). The Fast path (§7.2) is pure RN/Skia and must exist regardless;
+  ship it first.
+- **Sound**: port §7.5 via `react-native-audio-api`, or bake samples; keep collision
   → knock coupling in physics mode.
-- **Sticky vitals dock**: scroll-position listener or Sliver with a sentinel offset,
-  matching the show/hide transform.
-- **Swipe rows**: custom horizontal-drag (don't use `Dismissible` — rows reveal, never
-  dismiss). **Bottom sheets**: `showModalBottomSheet` with custom shape/scrim + grip.
-- **Reduced motion**: respect `MediaQuery.disableAnimations` + the in-app toggle,
-  mapping to §7.2/§8 behavior (content never hidden behind an unplayed animation).
-- **A11y**: every icon-only control has a label (see `IconButton`); tap targets ≥ 44;
-  ability hexes/dialog steppers are buttons with labels; Table mode is a contrast boost.
+- **Sticky vitals dock**: Reanimated scroll handler with a sentinel offset, matching the
+  show/hide transform.
+- **Swipe rows**: custom horizontal drag via `react-native-gesture-handler` (rows
+  reveal, never dismiss). **Bottom sheets**: custom modal matching the shape/scrim/grip,
+  animated per §8.
+- **Motion**: `react-native-reanimated` encodes the §8 inventory; named curves and
+  durations live in `src/theme/motion.ts`.
+- **Navigation**: `expo-router` file-based routes with the persistent custom tab bar
+  (§1). **Lists**: every scrollable list uses `@shopify/flash-list`. **Safe area**:
+  every screen wraps content via `react-native-safe-area-context`.
+- **Reduced motion**: respect `AccessibilityInfo.isReduceMotionEnabled` + the in-app
+  toggle, mapping to §7.2/§8 behavior (content never hidden behind an unplayed animation).
+- **A11y**: every icon-only control has an `accessibilityLabel` (see `IconButton`); tap
+  targets ≥ 44; ability hexes/dialog steppers are buttons with labels; Table mode is a
+  contrast boost.
 
 ## 11. Stubs & out of scope (build the UI, leave TODOs)
 

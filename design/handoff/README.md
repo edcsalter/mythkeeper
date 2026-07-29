@@ -6,7 +6,8 @@ including a real-time 3D physics dice tray. This package is the complete, self-c
 design for the app, delivered as a working HTML/React prototype plus written documentation.
 
 It is intended to be attached to a coding agent (or handed to a developer) as the
-**source of truth for building the Flutter app**.
+**source of truth for building the React Native app** (Expo managed workflow,
+TypeScript, React Native 0.8x).
 
 ---
 
@@ -15,7 +16,7 @@ It is intended to be attached to a coding agent (or handed to a developer) as th
 | Path | What it is |
 |---|---|
 | `Mythkeeper.html` | Entry point — open in a browser to run the full interactive prototype |
-| `docs/DESIGN SPEC.md` | **The design documentation**: tokens, type, components, screens, dice system, motion, state model, Flutter mapping notes |
+| `docs/DESIGN SPEC.md` | **The design documentation**: tokens, type, components, screens, dice system, motion, state model, React Native mapping notes |
 | `docs/screens/*.png` | Reference screenshots of every screen (captured from this prototype) |
 | `styles.css` | Design tokens (all 5 Realm Skins) + every shared CSS component |
 | `dice-integration.css` | Styles for the system-driven roll overlays (compact roll, cinematic tray, result cards) |
@@ -31,7 +32,7 @@ It is intended to be attached to a coding agent (or handed to a developer) as th
 | `dice-integration.jsx` | System-driven roll surfaces: CompactRollOverlay (checks/saves) + AttackTrayFlow (attack → damage) |
 | `dice-sound.js` | Synthesized wooden-tray dice audio (Web Audio, no samples) |
 | `assets/slate-v2.png` | Slate texture for the dice basin / roll backdrops (ship this asset) |
-| `frames/ios-frame.jsx`, `tweaks-panel.jsx` | **Prototype-only scaffolding** — device bezel & design-review tweaks panel. Do not implement in Flutter. |
+| `frames/ios-frame.jsx`, `tweaks-panel.jsx` | **Prototype-only scaffolding** — device bezel & design-review tweaks panel. Do not implement in the app. |
 
 ## Running the prototype
 
@@ -42,18 +43,18 @@ Things to try: switch heroes from the Hub strip · open a hero → tap an abilit
 check · start an **Encounter** on the sheet and run Attack → Damage · light a torch and
 watch the live burn timer · build a pool in the Dice Tray and cast · filter the Roster.
 
-## How to use this as a Flutter prompt
+## How to use this as a build prompt
 
 1. Attach this whole directory to the coding agent.
 2. Point it at `docs/DESIGN SPEC.md` first — it is written for that audience and contains
-   the Flutter mapping notes.
+   the React Native mapping notes.
 3. State the source-of-truth order: **prototype source code > design spec > screenshots.**
    The JSX/CSS contains the exact values (colors, sizes, timings, physics constants);
    the spec explains intent and structure; screenshots resolve visual ambiguity.
 
 Suggested prompt opener:
 
-> Build the Mythkeeper Flutter app from the attached design package. Read
+> Build the Mythkeeper React Native app from the attached design package. Read
 > `docs/DESIGN SPEC.md` fully, then implement screen by screen, lifting exact tokens,
 > copy, and behavior from the prototype source files. The HTML prototype is the design
 > contract — match it. Where the spec marks something as a stub or out of scope, build
@@ -61,8 +62,8 @@ Suggested prompt opener:
 
 ## Notes & caveats
 
-- **Fonts:** Cinzel, Cinzel Decorative, Crimson Pro — all Google Fonts (OFL); in Flutter
-  use the `google_fonts` package or bundle the TTFs.
+- **Fonts:** Cinzel, Cinzel Decorative, Crimson Pro — all Google Fonts (OFL); in React
+  Native use `expo-font` with the `@expo-google-fonts` packages.
 - **Sample data** (heroes, inventory, rulesets) in `roster-data.jsx` / `screens-char.jsx`
   is seed/demo content, not a content requirement.
 - Earlier explorations (dice integration studies, UI audits, an older parchment-rulebook
