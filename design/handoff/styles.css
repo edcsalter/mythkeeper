@@ -1,0 +1,773 @@
+/* ======================================================================
+   MYTHKEEPER — OSR Fantasy RPG App
+   Skin-driven design system. Dungeon is the hero; Castle / Forest /
+   Swamp / Desert reskin the same token set. All chrome is diegetic
+   (carved stone, torchlight, parchment) over readable content areas.
+   ====================================================================== */
+
+/* ----------------------------------------------------------------------
+   TOKENS — defaults are the DUNGEON skin
+   ---------------------------------------------------------------------- */
+:root {
+  /* surfaces */
+  --bg-0:   #0d0a06;   /* deepest void behind everything */
+  --bg-1:   #15110b;   /* app canvas */
+  --stone:  #29241d;   /* slab face */
+  --stone-2:#211d17;   /* recessed slab */
+  --stone-hi: rgba(255, 226, 178, 0.10); /* top bevel light */
+  --stone-lo: rgba(0, 0, 0, 0.66);       /* bottom bevel dark */
+  --stone-edge: rgba(0,0,0,0.55);
+
+  /* parchment (content surfaces) */
+  --parch:   #e7d7b0;
+  --parch-2: #dbc79b;
+  --parch-edge: #b8a374;
+  --ink:     #2c2114;
+  --ink-2:   #5a4a32;
+
+  /* accents */
+  --accent:     #eca23c;          /* torchlight amber */
+  --accent-2:   #5ec8b6;          /* verdigris arcane glow */
+  --accent-ink: #1c1409;          /* text on accent */
+  --danger:     #c2412f;          /* blood / HP */
+  --gold:       #c9a24b;
+  --rune-glow:  rgba(236, 162, 60, 0.55);
+
+  /* text on dark chrome */
+  --chrome-text: #ecdcc0;
+  --chrome-dim:  #c0b08e;
+  --chrome-faint:#988663;
+
+  /* type families */
+  --font-display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-numeral: "Cinzel Decorative", "Cinzel", Georgia, serif;
+  --font-body: "Crimson Pro", "EB Garamond", Georgia, serif;
+
+  /* type scale — named roles (audit MK-01 / MK-06 / MK-14) */
+  --num-hero: 46px;  /* full-screen roll result */
+  --num-xl:   34px;  /* HP display, big-dialog totals */
+  --num-lg:   24px;  /* section numerals, dialog stats */
+  --num-md:   18px;  /* stat minis, chips */
+  --num-sm:   15px;  /* compact docked vitals */
+  --t-body:   16px;
+  --t-cap:    13px;
+  --label-lg: 11px; --label-md: 10px; --label-sm: 9px;
+  --track-lg: 0.28em; --track-md: 0.18em; --track-sm: 0.16em;
+
+  /* spacing — 8-pt scale (audit MK-05) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px;
+  --gutter: 16px; --safe-top: 52px; --tap-min: 44px;
+
+  /* shape — radius scale (audit MK-10); --r-slab/--r-card kept for back-compat */
+  --r-slab: 5px;
+  --r-card: 4px;
+  --r-xs: 3px; --r-sm: 5px; --r-md: 8px; --r-lg: 12px; --r-pill: 999px;
+
+  /* semantic colour — per-skin (audit MK-02 / MK-03 / MK-09) */
+  --success:        #3c7a4a;                 /* installed / positive */
+  --on-accent-2:    #08211c;                 /* ink on an accent-2 fill (crit) */
+  --parch-ink-soft: #7a5a2e;                 /* warm eyebrow/label ink on parchment */
+  --parch-line:     #c2ab78;                 /* hairline / border on parchment */
+  --hairline:       rgba(255,255,255,0.10);  /* divider on dark chrome */
+}
+
+/* ---- CASTLE ---- */
+[data-skin="castle"] {
+  --bg-0: #1a130b; --bg-1: #241a10;
+  --stone: #3a2c1b; --stone-2: #2f2316;
+  --stone-hi: rgba(255,235,190,0.14); --stone-lo: rgba(0,0,0,0.55);
+  --parch: #f1e6c6; --parch-2: #e8d8af; --parch-edge: #cdb37e; --ink: #34250f;
+  --accent: #e0b146; --accent-2: #9d2438; --accent-ink: #251603;
+  --danger: #9d2438; --gold: #e0b146; --rune-glow: rgba(224,177,70,0.55);
+  --chrome-text: #f3e6c5; --chrome-dim: #cdb88c; --chrome-faint: #97825b;
+  --success: #4a7a3e; --on-accent-2: #f6e7c8; --parch-ink-soft: #8a6a34; --parch-line: #cdb37e; --hairline: rgba(255,240,210,0.12);
+}
+/* ---- FOREST ---- */
+[data-skin="forest"] {
+  --bg-0: #0a120c; --bg-1: #101c14;
+  --stone: #243121; --stone-2: #1c271a;
+  --stone-hi: rgba(210,255,190,0.10); --stone-lo: rgba(0,0,0,0.6);
+  --parch: #e6ddc0; --parch-2: #d8cca6; --parch-edge: #aeb083; --ink: #232a16;
+  --accent: #84c25a; --accent-2: #e0a93c; --accent-ink: #11200a;
+  --danger: #c2542f; --gold: #c8a64f; --rune-glow: rgba(132,194,90,0.5);
+  --chrome-text: #e4ecd2; --chrome-dim: #b3c49d; --chrome-faint: #899b75;
+  --success: #4e8a3a; --on-accent-2: #221604; --parch-ink-soft: #6f6a34; --parch-line: #aeb083; --hairline: rgba(220,255,200,0.10);
+}
+/* ---- SWAMP ---- */
+[data-skin="swamp"] {
+  --bg-0: #090f0c; --bg-1: #101813;
+  --stone: #1f2a21; --stone-2: #18211b;
+  --stone-hi: rgba(180,220,170,0.07); --stone-lo: rgba(0,0,0,0.7);
+  --parch: #d7d3b2; --parch-2: #c7c39f; --parch-edge: #9aa07a; --ink: #232719;
+  --accent: #7d9a48; --accent-2: #9d86c6; --accent-ink: #10150a;
+  --danger: #a85a3a; --gold: #a9a05a; --rune-glow: rgba(157,134,198,0.5);
+  --chrome-text: #dde2cc; --chrome-dim: #a8b698; --chrome-faint: #87977a;
+  --success: #6e8a3a; --on-accent-2: #efeaf6; --parch-ink-soft: #6a6238; --parch-line: #9aa07a; --hairline: rgba(210,225,200,0.09);
+}
+/* ---- DESERT ---- */
+[data-skin="desert"] {
+  --bg-0: #140d05; --bg-1: #20160b;
+  --stone: #3c2e1c; --stone-2: #322615;
+  --stone-hi: rgba(255,228,170,0.13); --stone-lo: rgba(0,0,0,0.5);
+  --parch: #efe2bf; --parch-2: #e4d3a6; --parch-edge: #cbb079; --ink: #3a2912;
+  --accent: #e6a93a; --accent-2: #cf6f3c; --accent-ink: #2a1804;
+  --danger: #c2542f; --gold: #e0bb55; --rune-glow: rgba(230,169,58,0.55);
+  --chrome-text: #f3e4c2; --chrome-dim: #d2b889; --chrome-faint: #9c855b;
+  --success: #4e7a3c; --on-accent-2: #2a1804; --parch-ink-soft: #8a6a34; --parch-line: #cbb079; --hairline: rgba(255,235,200,0.12);
+}
+
+/* ----------------------------------------------------------------------
+   BASE
+   ---------------------------------------------------------------------- */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: #07060a;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  color: var(--chrome-text);
+}
+.mk-root {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 28px;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #1a1712 0%, #0a0807 55%, #050406 100%);
+}
+
+/* The app canvas inside the device. Holds skin background + textures. */
+.mk-app {
+  position: relative;
+  height: 100%;
+  background: var(--bg-1);
+  color: var(--chrome-text);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.mk-app::before { /* skin atmosphere gradient + carved depth */
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    /* torch/accent glow from the top */
+    radial-gradient(88% 50% at 50% -2%, color-mix(in oklab, var(--accent) 20%, transparent) 0%, transparent 58%),
+    /* cool arcane counter-glow rising from the floor */
+    radial-gradient(120% 60% at 50% 108%, color-mix(in oklab, var(--accent-2) 10%, transparent) 0%, transparent 60%),
+    /* deep floor void for grounding */
+    radial-gradient(150% 105% at 50% 122%, var(--bg-0) 0%, transparent 64%),
+    /* edge vignette — pushes the walls back into shadow for depth */
+    radial-gradient(112% 96% at 50% 42%, transparent 52%, rgba(0,0,0,0.42) 84%, rgba(0,0,0,0.62) 100%);
+}
+.mk-app::after { /* layered stone: coarse mottled slab + fine grain */
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  opacity: 0.62; mix-blend-mode: soft-light;
+  /* coarse cloudy turbulence reads as uneven carved rock (depth);
+     fine high-frequency grain reads as stone tooth (texture) */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.009 0.014' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 480px 480px, 160px 160px;
+  background-blend-mode: overlay, normal;
+}
+
+/* scroll region for screen content */
+.mk-screen {
+  position: relative; z-index: 1;
+  flex: 1; overflow-y: auto; overflow-x: hidden;
+  padding: 0 0 14px;
+  scrollbar-width: none;
+}
+.mk-screen::-webkit-scrollbar { display: none; }
+
+/* ----------------------------------------------------------------------
+   TORCHLIGHT — ambient flicker (reduced-motion / toggle safe)
+   ---------------------------------------------------------------------- */
+.mk-torch {
+  position: absolute; z-index: 0; pointer-events: none;
+  width: 320px; height: 320px; border-radius: 50%;
+  background: radial-gradient(circle, var(--rune-glow) 0%, transparent 68%);
+  filter: blur(6px); opacity: 0.8;
+  animation: torchFlicker 2.6s ease-in-out infinite;
+}
+@keyframes torchFlicker {
+  0%,100% { opacity: 0.82; transform: scale(1); }
+  25% { opacity: 0.62; transform: scale(0.985) translate(1px,-1px); }
+  50% { opacity: 0.9;  transform: scale(1.02) translate(-1px,1px); }
+  72% { opacity: 0.55; transform: scale(0.97); }
+}
+.mk-app[data-motion="off"] .mk-torch { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mk-torch { animation: none; }
+}
+
+/* ----------------------------------------------------------------------
+   STONE SLAB — carved, beveled surface
+   ---------------------------------------------------------------------- */
+.slab {
+  position: relative;
+  background:
+    linear-gradient(180deg, color-mix(in oklab, var(--stone) 88%, #fff 4%) 0%, var(--stone) 22%, var(--stone-2) 100%);
+  border-radius: var(--r-slab);
+  box-shadow:
+    inset 0 1px 0 var(--stone-hi),
+    inset 0 -3px 6px var(--stone-lo),
+    inset 0 0 0 1px var(--stone-edge),
+    0 3px 10px rgba(0,0,0,0.45);
+  background-blend-mode: normal;
+}
+.slab::before { /* mottled stone texture */
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  opacity: 0.5; mix-blend-mode: overlay; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04 0.07' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+}
+.slab-recess { /* inset carving */
+  background: linear-gradient(180deg, var(--stone-2), color-mix(in oklab, var(--stone-2) 70%, #000));
+  border-radius: var(--r-slab);
+  box-shadow:
+    inset 0 2px 6px rgba(0,0,0,0.7),
+    inset 0 -1px 0 var(--stone-hi);
+}
+
+/* ----------------------------------------------------------------------
+   PARCHMENT — readable content surface
+   ---------------------------------------------------------------------- */
+.parch {
+  position: relative;
+  color: var(--ink);
+  background:
+    radial-gradient(120% 100% at 0% 0%, color-mix(in oklab, var(--parch) 92%, #fff 8%), transparent 55%),
+    radial-gradient(120% 120% at 100% 100%, color-mix(in oklab, var(--parch-2) 80%, #6b4f2a 12%), transparent 60%),
+    var(--parch);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 1px var(--parch-edge),
+    inset 0 0 28px rgba(120, 86, 40, 0.28),
+    0 4px 14px rgba(0,0,0,0.5);
+}
+.parch::before { /* paper fiber */
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  opacity: 0.35; mix-blend-mode: multiply; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.04' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+
+/* ----------------------------------------------------------------------
+   TYPE
+   ---------------------------------------------------------------------- */
+.t-eyebrow {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase;
+  color: var(--accent); white-space: nowrap;
+}
+.t-title {
+  font-family: var(--font-display); font-weight: 700;
+  letter-spacing: 0.06em; line-height: 1.08; color: var(--chrome-text);
+}
+.t-script { font-family: var(--font-body); }
+
+/* type scale — named roles map every text use to one token (audit MK-01 / MK-06) */
+.t-num-hero { font-family: var(--font-numeral); font-weight: 700; font-size: var(--num-hero); line-height: 1; font-variant-numeric: tabular-nums; }
+.t-num-xl   { font-family: var(--font-numeral); font-weight: 700; font-size: var(--num-xl);   line-height: 1;    font-variant-numeric: tabular-nums; }
+.t-num-lg   { font-family: var(--font-numeral); font-weight: 700; font-size: var(--num-lg);   line-height: 1.05; font-variant-numeric: tabular-nums; }
+.t-num-md   { font-family: var(--font-numeral); font-weight: 700; font-size: var(--num-md);   line-height: 1.1;  font-variant-numeric: tabular-nums; }
+.t-num-sm   { font-family: var(--font-numeral); font-weight: 700; font-size: var(--num-sm);   line-height: 1.1;  font-variant-numeric: tabular-nums; }
+.t-label-lg { font-family: var(--font-display); font-weight: 600; font-size: var(--label-lg); letter-spacing: var(--track-lg); text-transform: uppercase; }
+.t-label-md { font-family: var(--font-display); font-weight: 600; font-size: var(--label-md); letter-spacing: var(--track-md); text-transform: uppercase; }
+.t-label-sm { font-family: var(--font-display); font-weight: 600; font-size: var(--label-sm); letter-spacing: var(--track-sm); text-transform: uppercase; }
+.t-body { font-size: var(--t-body); } .t-cap { font-size: var(--t-cap); }
+
+/* ----------------------------------------------------------------------
+   RUNE GLYPHS / BUTTONS
+   ---------------------------------------------------------------------- */
+.glyph { display: inline-flex; align-items: center; justify-content: center; }
+.glyph svg { display: block; }
+
+.btn {
+  font-family: var(--font-display); font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; font-size: 13px;
+  border: none; cursor: pointer; color: var(--accent-ink);
+  border-radius: 4px; padding: 14px 22px;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 92%, #fff 14%), var(--accent) 55%, color-mix(in oklab, var(--accent) 78%, #000 18%));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.4),
+    inset 0 -2px 4px rgba(0,0,0,0.3),
+    0 3px 12px var(--rune-glow);
+  transition: transform 0.12s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.btn:active { transform: translateY(1px); filter: brightness(0.96); }
+.btn-ghost {
+  background: transparent; color: var(--chrome-text);
+  border: 1px solid color-mix(in oklab, var(--accent) 40%, transparent);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.3);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+}
+/* tertiary / dismiss button — the one true "Cancel" (audit MK-07) */
+.btn-text {
+  background: transparent; border: none; cursor: pointer;
+  font-family: var(--font-display); font-weight: 600; font-size: var(--label-lg);
+  letter-spacing: var(--track-md); text-transform: uppercase;
+  color: var(--chrome-faint); padding: 10px 6px;
+  transition: color 0.18s ease;
+}
+.btn-text:hover { color: var(--chrome-dim); }
+.parch .btn-text { color: var(--parch-ink-soft); }        /* on parchment dialogs */
+
+/* tappable stone tile */
+.tile {
+  cursor: pointer; border: none; text-align: left;
+  transition: transform 0.14s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+.tile:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.tile:active { transform: translateY(0); filter: brightness(0.97); }
+
+/* hairline divider with center diamond */
+.rule {
+  display: flex; align-items: center; gap: 10px;
+  color: color-mix(in oklab, var(--accent) 60%, transparent);
+}
+.rule::before, .rule::after {
+  content: ""; height: 1px; flex: 1;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+}
+
+/* generic enter animation, gated — transform only so content is never
+   left invisible if a capture/preview freezes animations at frame 0 */
+.rise { animation: rise 0.5s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes rise { from { transform: translateY(12px); } to { transform: none; } }
+.mk-app[data-motion="off"] .rise { animation: none; }
+@media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
+
+/* dice + status animations */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes tumble {
+  0%   { transform: rotate(0deg)   scale(1)    translateY(0); }
+  25%  { transform: rotate(90deg)  scale(1.08) translateY(-8px); }
+  50%  { transform: rotate(180deg) scale(0.96) translateY(4px); }
+  75%  { transform: rotate(270deg) scale(1.06) translateY(-6px); }
+  100% { transform: rotate(360deg) scale(1)    translateY(0); }
+}
+@keyframes landDie {
+  0%   { transform: scale(1.35) rotate(-12deg); opacity: 0.4; }
+  60%  { transform: scale(0.92) rotate(4deg); }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+@keyframes popIn {
+  from { transform: scale(0.92); }
+  to   { transform: scale(1); }
+}
+.mk-app[data-motion="off"] [style*="tumble"],
+.mk-app[data-motion="off"] [style*="landDie"] { animation: none !important; }
+
+/* tappable ability hex (rolls a check/save) */
+.ability-tap { transition: background .15s ease; }
+.ability-tap:hover { background: color-mix(in oklab, var(--accent) 16%, transparent) !important; }
+.ability-tap:active { background: color-mix(in oklab, var(--accent) 26%, transparent) !important; }
+
+/* light-source flame flicker */
+.mk-flicker { animation: flameFlicker 1.7s ease-in-out infinite; }
+@keyframes flameFlicker {
+  0%, 100% { opacity: 1; }
+  35% { opacity: 0.72; }
+  55% { opacity: 0.92; }
+  78% { opacity: 0.66; }
+}
+.mk-app[data-motion="off"] .mk-flicker { animation: none; }
+@media (prefers-reduced-motion: reduce) { .mk-flicker { animation: none; } }
+
+/* ======================================================================
+   CHUNKY 3D DICE — true polyhedra (icosahedron, trapezohedron, …) built
+   from per-face matrix3d transforms. Teal resin body, gilt numerals.
+   ====================================================================== */
+.die3d-scene {
+  position: absolute; inset: 0; z-index: 2;
+  display: grid; place-items: center;
+  perspective: 820px; perspective-origin: 50% 46%;
+  /* top-down tabletop view: look down on the dice resting on the tray */
+  --tilt: 54deg;
+}
+/* perspective stage for a single die inside a centered modal */
+.die3d-solo {
+  display: grid; place-items: center;
+  perspective: 600px; perspective-origin: 50% 40%;
+}
+.die3d-field {
+  position: relative; width: 1px; height: 1px;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt, 0deg)) scale(var(--fit, 1));
+}
+
+/* one die — wrapper carries position; spin carries the tumble */
+.die3d-wrap {
+  display: grid; place-items: center;
+  transform-style: preserve-3d;
+}
+.die3d-shadow {
+  position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%);
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.55), rgba(0,0,0,0) 72%);
+  filter: blur(1px);
+}
+.die3d-spin, .die3d-orient {
+  position: relative; transform-style: preserve-3d;
+}
+.die3d-spin.rolling {
+  animation: die3d-tumble 1.55s cubic-bezier(.16,.72,.26,1) both;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes die3d-tumble {
+  0%   { opacity: 0; transform: translateY(-46px) scale(0.78)
+           rotateX(var(--sx)) rotateY(var(--sy)) rotateZ(var(--sz)); }
+  12%  { opacity: 1; }
+  62%  { transform: translateY(0) scale(1.06)
+           rotateX(calc(var(--sx) * 0.28)) rotateY(calc(var(--sy) * 0.28)) rotateZ(calc(var(--sz) * 0.4)); }
+  78%  { transform: translateY(-8px) scale(0.99) rotateX(0) rotateY(0) rotateZ(0); }
+  90%  { transform: translateY(0) scale(1.02) rotateX(0) rotateY(0) rotateZ(0); }
+  100% { transform: translateY(0) scale(1) rotateX(0) rotateY(0) rotateZ(0); }
+}
+
+/* a single facet — flat-shaded gem material; one global light gives the
+   whole solid a cohesive lit look, with a soft resin bevel on the rim */
+.die3d-face {
+  position: absolute; left: 50%; top: 50%;
+  display: grid; place-items: center;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background:
+    color-mix(in oklab,
+      var(--die-hi) calc(var(--shade) * 78%),
+      color-mix(in oklab, var(--die-base) 88%, #000));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--die-edge) 55%, transparent),
+    inset 0 2px 4px rgba(255,255,255,0.12),
+    inset 0 -3px 7px rgba(0,0,0,0.30);
+}
+.die3d-num {
+  font-family: var(--font-numeral); font-weight: 700; line-height: 1;
+  color: color-mix(in oklab, var(--die-ink) calc(72% + var(--shade) * 28%), #2a1c08);
+  text-shadow: 0 1px 1px rgba(0,0,0,0.55);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  -webkit-user-select: none; user-select: none;
+}
+/* die palette — verdigris resin, gilt numerals (tracks the active skin) */
+.mk-app {
+  --die-base: color-mix(in oklab, var(--accent-2) 64%, #0c1a17);
+  --die-hi:   color-mix(in oklab, var(--accent-2) 40%, #ffffff);
+  --die-edge: color-mix(in oklab, var(--accent-2) 30%, #000);
+  --die-ink:  var(--accent);
+}
+
+.mk-app[data-motion="off"] .die3d-spin.rolling { animation-duration: 0.01s; }
+@media (prefers-reduced-motion: reduce) {
+  .die3d-spin.rolling { animation: die3d-fade .2s ease both; }
+  @keyframes die3d-fade { from { opacity: 0; } to { opacity: 1; } }
+}
+
+/* dim the screen behind a roll */
+.d3-dim {
+  position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  background: rgba(4,3,2,0.5); animation: d3dimIn 0.3s ease both;
+}
+@keyframes d3dimIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- centered roll modal: dice scatter full-screen, result card floats */
+.dice-modal {
+  position: absolute; inset: 0; z-index: 70;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  background:
+    radial-gradient(120% 80% at 50% 36%, rgba(10,11,12,0.5), rgba(3,4,4,0.9)),
+    url('assets/slate-v2.png');
+  background-size: cover, cover; background-position: center, center;
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  animation: d3dimIn 0.26s ease both;
+}
+.dice-modal .die3d-scene { z-index: 1; }
+.dice-modal-card {
+  position: relative; z-index: 2; margin: 0 16px 26px;
+  padding: 16px 18px; border-radius: 12px;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--stone) 92%, #fff 4%), var(--stone-2));
+  box-shadow:
+    inset 0 1px 0 var(--stone-hi), inset 0 0 0 1px var(--stone-edge),
+    0 0 0 1px color-mix(in oklab, var(--accent) 26%, transparent),
+    0 16px 40px rgba(0,0,0,0.6);
+  transition: opacity .3s ease, transform .3s cubic-bezier(.2,1.2,.4,1);
+}
+
+/* stat / chip */
+.chip {
+  font-family: var(--font-display); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  padding: 5px 10px; border-radius: 3px;
+  background: color-mix(in oklab, var(--accent) 16%, transparent);
+  color: var(--accent);
+  border: 1px solid color-mix(in oklab, var(--accent) 32%, transparent);
+}
+
+/* ======================================================================
+   STRUCTURAL ENHANCEMENTS — sticky vitals, satchel, swipe, combat, table
+   ====================================================================== */
+
+/* --- sticky vitals dock: sits at top of scroll, slides in when docked - */
+.mk-vdock {
+  position: sticky; top: 0; z-index: 25;
+  margin: 0 14px -54px;          /* reserve no flow space (offset own height) */
+  height: 54px;
+}
+.mk-app[data-motion="off"] .mk-vdock { transition: none; }
+@media (prefers-reduced-motion: reduce) { .mk-vdock { transition: none; } }
+
+/* --- collapsible satchel section --- */
+.mk-chev { transition: transform .22s ease; display: inline-flex; }
+.mk-chev.open { transform: rotate(90deg); }
+.mk-app[data-motion="off"] .mk-chev { transition: none; }
+.mk-sat-body { overflow: hidden; transition: height .26s cubic-bezier(.3,.8,.3,1); }
+.mk-app[data-motion="off"] .mk-sat-body { transition: none; }
+@media (prefers-reduced-motion: reduce) { .mk-sat-body, .mk-chev { transition: none; } }
+
+/* --- swipe-to-act row --- */
+.mk-swipe { position: relative; overflow: hidden; border-radius: 6px; }
+.mk-swipe-actions {
+  position: absolute; inset: 0 0 0 auto; display: flex; align-items: stretch;
+}
+.mk-swipe-actions button {
+  width: 78px; border: none; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  font-family: var(--font-display); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.mk-swipe-face { position: relative; will-change: transform; touch-action: pan-y;
+  background: var(--bg-1); }
+
+/* --- combat action band (side stubs flanking the altar d20) --- */
+/* wrap is pointer-transparent so the nav's d20 stays tappable through the center gap */
+.mk-combat-wrap { position: relative; z-index: 5; flex-shrink: 0; padding: 6px 14px 4px; pointer-events: none; }
+.mk-combat { position: relative; }
+.mk-combat-stubs { display: flex; justify-content: space-between; align-items: stretch; }
+.mk-combat-stub { width: calc(50% - 48px); min-height: 46px; padding: 6px 10px;
+  display: flex; align-items: center; justify-content: center; pointer-events: auto; }
+.mk-combat-panel { pointer-events: auto;
+  transition: max-height .3s cubic-bezier(.3,.8,.3,1), opacity .22s ease, margin .3s ease; }
+.mk-combat-card {
+  border-radius: 12px; overflow: hidden;
+  box-shadow: 0 -2px 0 var(--stone-hi) inset, 0 0 0 1px var(--stone-edge), 0 16px 40px rgba(0,0,0,0.55);
+  background: linear-gradient(180deg, var(--stone-2), var(--stone));
+  backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+}
+.mk-combat-grid { display: grid; gap: 8px; }
+.mk-app[data-motion="off"] .mk-combat-panel { transition: none; }
+@media (prefers-reduced-motion: reduce) { .mk-combat-panel { transition: none; } }
+
+/* --- TABLE MODE: max contrast, stilled motion, enlarged numerals --- */
+.mk-app[data-table="on"] {
+  --chrome-text: #fdf4e2; --chrome-dim: #e7d8b6; --chrome-faint: #c3b28d;
+  --ink: #181006; --ink-2: #382a14;
+}
+.mk-app[data-table="on"] .parch { filter: contrast(1.06) saturate(1.02); }
+.mk-app[data-table="on"] .mk-num { transform: scale(1.18); transform-origin: center; }
+.mk-app[data-table="on"] .slab-recess,
+.mk-app[data-table="on"] .slab { box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 28%, transparent),
+  inset 0 1px 0 var(--stone-hi); }
+.mk-app[data-table="on"] .mk-tablebadge { display: inline-flex; }
+.mk-tablebadge { display: none; }
+
+/* ======================================================================
+   ROSTER — party list, search, filter sheet, expandable hero cards, tags
+   ====================================================================== */
+
+/* ---- search + filter toolbar --- */
+.mk-search { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px;
+  height: 44px; padding: 0 10px 0 12px; border-radius: 8px; background: var(--stone-2);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.55), inset 0 0 0 1px var(--stone-edge); }
+.mk-search input { flex: 1; min-width: 0; border: none; background: transparent; outline: none;
+  color: var(--chrome-text); font-family: var(--font-body); font-size: 15px; }
+.mk-search input::placeholder { color: var(--chrome-faint); }
+.mk-search-x { width: 26px; height: 26px; display: grid; place-items: center; border: none;
+  background: transparent; color: var(--chrome-faint); cursor: pointer; flex-shrink: 0; }
+.mk-search-x:hover { color: var(--chrome-text); }
+
+.mk-filter-btn { position: relative; flex-shrink: 0; display: flex; align-items: center; gap: 7px;
+  height: 44px; padding: 0 14px; border-radius: 8px; border: none; cursor: pointer;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--stone) 90%, #fff 4%), var(--stone-2));
+  color: var(--chrome-text); font-family: var(--font-display); font-weight: 600; font-size: 12px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  box-shadow: inset 0 1px 0 var(--stone-hi), inset 0 0 0 1px var(--stone-edge), 0 2px 8px rgba(0,0,0,0.35); }
+.mk-filter-btn .glyph { color: var(--accent); }
+.mk-filter-badge { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+  background: var(--accent); color: var(--accent-ink); font-family: var(--font-numeral); font-weight: 700;
+  font-size: 11px; display: grid; place-items: center; box-shadow: 0 0 8px var(--rune-glow); }
+
+.mk-active-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 11px; }
+.mk-clear-all { background: transparent; border: none; cursor: pointer; padding: 4px;
+  font-family: var(--font-display); font-weight: 600; font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--chrome-faint); }
+.mk-clear-all:hover { color: var(--chrome-dim); }
+
+/* ---- facet chip (dark chrome, selectable / removable) --- */
+.mk-facet { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px;
+  border-radius: 7px; border: none; cursor: pointer; white-space: nowrap;
+  background: rgba(0,0,0,0.24); color: var(--chrome-dim); box-shadow: inset 0 0 0 1px var(--stone-edge);
+  font-family: var(--font-display); font-weight: 600; font-size: 11px; letter-spacing: 0.06em;
+  text-transform: uppercase; transition: background .16s ease, box-shadow .16s ease, color .16s ease; }
+.mk-facet .glyph { color: inherit; }
+.mk-facet:hover { color: var(--chrome-text); }
+.mk-facet.on { background: color-mix(in oklab, var(--accent) 18%, transparent); color: var(--accent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 55%, transparent); }
+.mk-facet-x { display: inline-flex; align-items: center; margin: 0 -3px 0 1px; color: inherit; opacity: 0.75; }
+.mk-facet-x:hover { opacity: 1; }
+
+/* ---- tag pill (parchment display) --- */
+.mk-tag { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 3px;
+  font-family: var(--font-display); font-weight: 600; font-size: 9.5px; letter-spacing: 0.1em;
+  text-transform: uppercase; line-height: 1.35; white-space: nowrap; }
+.mk-tag-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.mk-tag .glyph { opacity: 0.85; }
+.mk-tag-x { display: inline-flex; align-items: center; margin: -2px -3px -2px 1px; padding: 1px;
+  background: transparent; border: none; color: inherit; cursor: pointer; opacity: 0.7; }
+.mk-tag-x:hover { opacity: 1; }
+.mk-tag-more { color: var(--parch-ink-soft); box-shadow: inset 0 0 0 1px var(--parch-line); }
+
+/* ---- hero list card (expandable) --- */
+.mk-hero-card { position: relative; border-radius: 7px; overflow: hidden; }
+.mk-hero-card.active { box-shadow: inset 0 0 0 1px var(--parch-edge),
+  inset 0 0 28px rgba(120,86,40,0.28), 0 0 0 1.5px color-mix(in oklab, var(--accent) 68%, transparent),
+  0 4px 16px rgba(0,0,0,0.5); }
+.mk-active-seal { position: absolute; top: 0; right: 0; z-index: 3; display: inline-flex; align-items: center;
+  gap: 4px; padding: 4px 9px 4px 8px; border-bottom-left-radius: 7px;
+  font-family: var(--font-display); font-weight: 600; font-size: 8.5px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--accent-ink);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 92%, #fff 12%), var(--accent));
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3); }
+.mk-hero-head { width: 100%; display: flex; align-items: center; gap: 13px; padding: 14px 14px 10px;
+  background: transparent; border: none; cursor: pointer; text-align: left; font: inherit; color: inherit;
+  appearance: none; }
+.mk-hero-chev { flex-shrink: 0; display: inline-flex; color: var(--parch-ink-soft);
+  transform: rotate(90deg); transition: transform .26s ease; }
+.mk-hero-chev.open { transform: rotate(-90deg); }
+.mk-hero-tags { display: flex; flex-wrap: wrap; gap: 5px; padding: 2px 0 12px; }
+.mk-hero-body { overflow: hidden;
+  transition: max-height .32s cubic-bezier(.3,.8,.3,1), opacity .24s ease; }
+
+.mk-lv { display: inline-flex; align-items: baseline; gap: 3px; flex-shrink: 0; padding: 2px 7px;
+  border-radius: 3px; border: 1px solid var(--parch-line);
+  font-family: var(--font-display); font-size: 8.5px; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--parch-ink-soft); }
+.mk-lv b { font-family: var(--font-numeral); font-size: 13px; color: var(--ink); line-height: 1; }
+
+.mk-parch-rule { display: flex; align-items: center; gap: 9px; margin: 0 0 10px; }
+.mk-parch-rule span { flex-shrink: 0; font-family: var(--font-display); font-weight: 600; font-size: 10px;
+  letter-spacing: 0.24em; text-transform: uppercase; color: var(--parch-ink-soft); }
+.mk-parch-rule::after { content: ""; flex: 1; height: 1px;
+  background: linear-gradient(90deg, var(--parch-line), transparent); }
+
+.mk-abil-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.mk-abil { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 2px;
+  border-radius: 5px; background: color-mix(in oklab, var(--ink) 6%, transparent);
+  box-shadow: inset 0 0 0 1px var(--parch-line); }
+.mk-abil-l { font-family: var(--font-display); font-size: 8.5px; letter-spacing: 0.08em; color: var(--parch-ink-soft); }
+.mk-abil-n { font-family: var(--font-numeral); font-weight: 700; font-size: 17px; color: var(--ink); line-height: 1; }
+.mk-abil-m { font-family: var(--font-body); font-weight: 600; font-size: 10.5px; }
+
+.mk-def-row { display: flex; gap: 8px; margin-top: 11px; }
+.mk-def { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 4px;
+  border-radius: 5px; background: color-mix(in oklab, var(--ink) 6%, transparent);
+  box-shadow: inset 0 0 0 1px var(--parch-line); }
+.mk-def .glyph { color: var(--parch-ink-soft); }
+.mk-def b { font-family: var(--font-numeral); font-weight: 700; font-size: 16px; color: var(--ink); }
+.mk-def i { font-family: var(--font-display); font-style: normal; font-size: 8.5px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--parch-ink-soft); }
+
+.mk-hero-notes { font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: var(--ink-2);
+  font-style: italic; margin: 13px 0 0; }
+
+.mk-parch-ghost { font-family: var(--font-display); font-weight: 600; font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-2); background: transparent; border: 1px solid var(--parch-line);
+  border-radius: 4px; padding: 0 13px; cursor: pointer; transition: color .16s ease, border-color .16s ease; }
+.mk-parch-ghost:hover:not(:disabled) { color: var(--ink); border-color: var(--parch-edge); }
+.mk-parch-ghost:disabled { opacity: 0.55; cursor: default; color: var(--parch-ink-soft); }
+.mk-parch-icon { width: 44px; min-width: 44px; display: grid; place-items: center; background: transparent;
+  border: 1px solid var(--parch-line); border-radius: 4px; color: var(--parch-ink-soft); cursor: pointer;
+  transition: color .16s ease, border-color .16s ease; }
+.mk-parch-icon:hover { color: var(--ink); border-color: var(--parch-edge); }
+
+/* ---- compact grid card --- */
+.mk-roster-grid { padding: 0 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+.mk-hero-grid { position: relative; display: flex; flex-direction: column; align-items: center;
+  padding: 16px 12px 13px; border: none; cursor: pointer; text-align: center; overflow: hidden; border-radius: 7px; }
+.mk-hero-grid.active { box-shadow: inset 0 0 0 1px var(--parch-edge), inset 0 0 22px rgba(120,86,40,0.28),
+  0 0 0 1.5px color-mix(in oklab, var(--accent) 68%, transparent), 0 4px 14px rgba(0,0,0,0.5); }
+.mk-hero-grid .mk-hero-tags { justify-content: center; padding-bottom: 0; margin-top: 8px; }
+
+/* ---- bottom sheet (filters / tags) --- */
+.mk-sheet-scrim { position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column;
+  justify-content: flex-end; background: rgba(6,4,2,0.66);
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); animation: d3dimIn .24s ease both; }
+.mk-sheet { position: relative; max-height: 86%; display: flex; flex-direction: column; padding-bottom: 24px;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--stone) 92%, #fff 3%), var(--stone-2));
+  box-shadow: inset 0 1px 0 var(--stone-hi), 0 0 0 1px var(--stone-edge), 0 -16px 44px rgba(0,0,0,0.6);
+  animation: sheetUp .3s cubic-bezier(.2,.8,.2,1) both; }
+.mk-sheet-grip { width: 38px; height: 4px; border-radius: 99px; background: var(--chrome-faint); opacity: 0.5;
+  margin: 9px auto 2px; flex-shrink: 0; }
+.mk-sheet-hd { display: flex; align-items: center; gap: 10px; padding: 6px 16px 12px; flex-shrink: 0;
+  border-bottom: 1px solid var(--hairline); }
+.mk-sheet-body { overflow-y: auto; padding: 16px; scrollbar-width: none; }
+.mk-sheet-body::-webkit-scrollbar { display: none; }
+.mk-sheet-foot { display: flex; align-items: center; gap: 10px; padding: 12px 16px 0; flex-shrink: 0;
+  border-top: 1px solid var(--hairline); }
+.mk-sheet-sect { font-family: var(--font-display); font-weight: 600; font-size: 11px; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.mk-sheet-sub { display: flex; align-items: center; gap: 6px; margin: 0 0 8px;
+  font-family: var(--font-display); font-weight: 600; font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--chrome-faint); }
+.mk-sheet-note { font-family: var(--font-body); font-size: 13.5px; line-height: 1.45; color: var(--chrome-faint);
+  margin: 0 0 11px; }
+.mk-chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+
+.mk-newtag { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 8px 0 11px;
+  border-radius: 8px; background: rgba(0,0,0,0.26); box-shadow: inset 0 0 0 1px var(--stone-edge); }
+.mk-newtag input { flex: 1; min-width: 0; border: none; background: transparent; outline: none;
+  color: var(--chrome-text); font-family: var(--font-body); font-size: 14.5px; }
+.mk-newtag input::placeholder { color: var(--chrome-faint); }
+.mk-newtag-add { flex-shrink: 0; height: 28px; padding: 0 12px; border-radius: 6px; border: none; cursor: pointer;
+  background: color-mix(in oklab, var(--accent) 20%, transparent); color: var(--accent);
+  font-family: var(--font-display); font-weight: 600; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 45%, transparent); }
+.mk-newtag-add:disabled { opacity: 0.4; cursor: default; }
+
+/* ---- level range control --- */
+.mk-range-track { position: relative; height: 6px; border-radius: 99px; margin: 4px 6px 14px;
+  background: rgba(0,0,0,0.4); box-shadow: inset 0 1px 2px rgba(0,0,0,0.5); }
+.mk-range-fill { position: absolute; top: 0; bottom: 0; border-radius: 99px;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--accent) 68%, #000), var(--accent));
+  box-shadow: 0 0 8px var(--rune-glow); }
+.mk-range-ctrls { display: flex; gap: 10px; }
+.mk-range-grp { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 6px 8px; border-radius: 8px; background: rgba(0,0,0,0.22); box-shadow: inset 0 0 0 1px var(--stone-edge); }
+.mk-range-cap { margin-right: 2px; font-family: var(--font-display); font-size: 9.5px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--chrome-faint); }
+.mk-range-step { width: 30px; height: 30px; display: grid; place-items: center; border: none; border-radius: 6px;
+  background: var(--stone-2); color: var(--accent); cursor: pointer; box-shadow: inset 0 0 0 1px var(--stone-edge); }
+.mk-range-val { min-width: 20px; text-align: center; font-family: var(--font-numeral); font-weight: 700;
+  font-size: 17px; color: var(--chrome-text); }
+
+.mk-roster-empty { display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 38px 24px 30px; }
+
+@keyframes sheetUp { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.mk-app[data-motion="off"] .mk-sheet { animation: none; }
+.mk-app[data-motion="off"] .mk-hero-body,
+.mk-app[data-motion="off"] .mk-hero-chev { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mk-sheet { animation: none; }
+  .mk-hero-body, .mk-hero-chev { transition: none; }
+}
+
+/* ---- hub party switcher strip --- */
+.mk-party-strip { display: flex; gap: 10px; overflow-x: auto; padding: 12px 0 4px; scrollbar-width: none; }
+.mk-party-strip::-webkit-scrollbar { display: none; }
+.mk-party-chip { flex: 0 0 auto; width: 62px; display: flex; flex-direction: column; align-items: center;
+  gap: 5px; padding: 3px 2px; background: transparent; border: none; cursor: pointer; }
+.mk-party-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--font-body); font-size: 12px; font-weight: 600; color: var(--chrome-dim); transition: color .16s ease; }
+.mk-party-chip:hover .mk-party-name { color: var(--chrome-text); }
+.mk-party-lv { font-family: var(--font-display); font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--chrome-faint); }
+.mk-party-add-ring { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  color: var(--accent); border: 1.5px dashed color-mix(in oklab, var(--accent) 45%, transparent);
+  background: radial-gradient(circle, color-mix(in oklab, var(--accent) 10%, transparent), transparent 70%); }
