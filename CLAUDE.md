@@ -66,6 +66,11 @@ prototype-only scaffolding — never port them.
 
 # Orchestration — parallel build with worktrees
 
+> **Process changes in flight**: the manual loop below is being superseded by an
+> automated pipeline (driver script, acceptance gates, adversarial verification,
+> model routing). See `specs/20260729-agentic-dev-efficiency/` (plan.md + tasks.md).
+> Until those tasks land, this section remains the accurate, working process.
+
 Roles live in `.claude/agents/`: **feature-builder** (one package per worktree),
 **design-reviewer** (fidelity audit, read-only), **test-writer**, **integrator**
 (merges in order, reverts breakage). The work-package map — owned files, prototype
