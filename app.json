@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Mythkeeper",
+    "slug": "mythkeeper",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "mythkeeper",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.edcsalter.mythkeeper"
+    },
+    "plugins": ["expo-router", "expo-font"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

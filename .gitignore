@@ -33,3 +33,10 @@ coverage/
 
 # Maestro captured screenshots (flow YAML files ARE committed)
 .maestro/screenshots/
+
+# Graphify (knowledge graph is committed; local-only cost + cache)
+graphify-out/cost.json
+graphify-out/cache/
+
+# Claude Code local overrides (machine-specific permissions)
+.claude/settings.local.json
